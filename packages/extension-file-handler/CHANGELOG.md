@@ -1,5 +1,9 @@
 # @tiptap/extension-file-handler
 
+## 3.36.0
+
+No changes in this release.
+
 ## 3.35.2
 
 No changes in this release.

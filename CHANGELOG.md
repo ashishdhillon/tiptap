@@ -1,5 +1,126 @@
 # Releases
 
+## v3.36.0
+
+### @tiptap/core
+
+#### Patch Changes
+
+- 9468280: Pressing Enter with text selected inside a code block or heading in a list item no longer throws `TransformError: Inconsistent open depths` or leaves the selection deleted without splitting.
+- 8edc4d2: `errorOnInvalidContent` now also rejects invalid nesting when the JSON content is an array of nodes.
+- d9eb3e3: Make cut, focus, math, list, and text alignment commands respect earlier changes in the same command chain.
+
+### @tiptap/extension-details
+
+#### Patch Changes
+
+- 01789f7: Preserve custom attributes when toggling a Details node with `persist: true`.
+
+### @tiptap/extension-image
+
+#### Patch Changes
+
+- 9059f18: Escape double quotes and backslashes in link and image titles when serializing to Markdown, so the link or image is not lost on the next parse.
+
+### @tiptap/extension-link
+
+#### Patch Changes
+
+- 9059f18: Escape double quotes and backslashes in link and image titles when serializing to Markdown, so the link or image is not lost on the next parse.
+
+### @tiptap/extension-list
+
+#### Patch Changes
+
+- e17c4c0: Fixed Markdown serialization throwing on an empty ordered list item (for example `1. text\n2. `): the parsed item now gets an empty paragraph, as an empty bullet list item does
+- d9eb3e3: Make cut, focus, math, list, and text alignment commands respect earlier changes in the same command chain.
+
+### @tiptap/extension-mathematics
+
+#### Patch Changes
+
+- d9eb3e3: Make cut, focus, math, list, and text alignment commands respect earlier changes in the same command chain.
+
+### @tiptap/extension-table-of-contents
+
+#### Patch Changes
+
+- d35bac7: A heading after a skipped heading level now stays under the closest earlier heading with a lower level, so `<h1>A</h1><h3>B</h3><h2>C</h2>` lists C at level 2, not next to A.
+
+### @tiptap/extension-table
+
+#### Minor Changes
+
+- 859e5c4: The Table extension can now give a table a width in percent of its container, stored in the new `relativeWidth` attribute and set with `insertTable({ width: 100 })`, so the table follows the width of the page or editor. Resizing a column keeps the table's width, and resizing the last column changes it up to the container's edge. HTML tables with a percent width, such as tables pasted from other apps, now keep that width as a relative table.
+- 859e5c4: The Table extension can now set several attributes on the selected cells at once and empty the selected cells. Setting one cell attribute no longer skips a whole cell selection because one of its cells already has the value, and it returns `false` for an attribute the cells do not define or an equal `colwidth` array.
+- 859e5c4: The Table extension has a new `defaultCellMinWidth` option for the minimum width of columns without a stored width, such as the columns of a new table. Set it wider than `cellMinWidth` to give new tables more room while columns can still be resized narrower.
+- 859e5c4: The Table extension can now duplicate a row or column.
+- 859e5c4: The Table extension can now move a row or column to another place in the table, and select a whole row or column.
+- 859e5c4: The Table extension can now give rows a minimum or an exact height, as in Word, and keeps row heights in loaded HTML and in tables pasted as a new table. Rows in HTML loaded before this release keep their height as a minimum height, so some tables can look taller.
+- 859e5c4: The Table extension can now resize rows by dragging the bottom edge of their cells. A table can also let rows be dragged smaller than their content, which then gets cut off, and turning that off makes every exact row height in the table a minimum height again.
+- 859e5c4: The Table extension now selects the content of the cell first when you select all inside a table, then the whole table, then the document.
+- 859e5c4: The Table extension can now sort the rows of a table by the text in one column. Sorting is not available in collaborative editors.
+- 859e5c4: The Table extension now updates a table's attributes in place instead of recreating its `TableView`, so elements a subclass adds next to the table, such as controls, stay. A `TableView` subclass that reads `node.attrs` in its constructor should now handle attribute changes in `update` or the protected `applyAttributes`. A style on the table node is now merged with the style from `HTMLAttributes` instead of replacing it.
+- 859e5c4: The Table extension can now give cells a background color, and keeps it in pasted and loaded HTML.
+- 859e5c4: The Table extension now marks cells whose content is cut off by the height of their row, so you can show that there is more.
+- 859e5c4: The Table extension can now mark the cell that holds the cursor, so you can style it.
+- 859e5c4: The Table extension can now set borders for each side of a table, for the lines between its cells and for single cells.
+- 859e5c4: The Table extension can now set the cell padding of a table or of single cells, for each side.
+- 859e5c4: The Table extension has new commands for the width of a table: `fitTableToContainer()` makes it as wide as its container, `distributeColumns()` gives every column the same width, and `fitTableToContents()` makes each column as wide as its content. An extension that draws a table across several elements, such as one per page, can replace the measurement through `editor.storage.table.measureTableColumns`.
+- 859e5c4: The Table extension can now align the content of a cell to the top, the middle or the bottom, and keeps that alignment in pasted HTML, also from Word.
+
+#### Patch Changes
+
+- 859e5c4: The Table extension no longer breaks a table when a command that adds columns, merges or splits cells, or repairs tables runs in a chain after another command.
+- 2f842ca: `fitTableToContents()` in the Table extension returns `false` instead of throwing an error when the editor is not mounted.
+
+### @tiptap/extension-text-align
+
+#### Patch Changes
+
+- d9eb3e3: Make cut, focus, math, list, and text alignment commands respect earlier changes in the same command chain.
+
+### @tiptap/extension-unique-id
+
+#### Patch Changes
+
+- be7390a: Sync generated IDs to the shared document when collaboration content first loads.
+
+### @tiptap/markdown
+
+#### Patch Changes
+
+- 64345f3: Opening another editor no longer changes how the current editor reads Markdown. Each editor starts with the current global `marked` settings and uses its own parser by default.
+- 960e922: Preserve HTML comment-only tokens as literal text in Markdown, including comments inside headings.
+
+### @tiptap/react
+
+#### Patch Changes
+
+- e391586: Mount React node views with content faster on large documents in Chrome.
+- 82b0e3f: Mounting or removing React node views no longer copies every registered portal for each node view. Documents with thousands of React node views load and update faster.
+
+### @tiptap/static-renderer
+
+#### Patch Changes
+
+- bae243d: Normalize line breaks in image alt text when rendering Markdown. Images with no alt now render as `![](src)` instead of `![null](src)`.
+
+### @tiptap/suggestion
+
+#### Patch Changes
+
+- bfa5786: Pressing Escape during IME composition no longer dismisses the active suggestion.
+
+### @tiptap/y-tiptap
+
+#### Patch Changes
+
+- 32e22c1: Prevent viewing historical snapshots from changing or deleting live shared content.
+- 3636dd5: When blocks carry a unique attribute such as an id, a remote edit in the paragraph you are typing in no longer moves your cursor. Before, two people typing in the same paragraph at once could get their text interleaved.
+- 15a8416: Place the cursor after the Markdown marker and space when undoing automatic formatting in a collaborative editor.
+- 03af223: Keep gap cursors and table cell selections when another user edits the shared document, and restore them on undo and redo.
+
 ## v3.35.2
 
 ### @tiptap/extension-drag-handle

@@ -1,5 +1,32 @@
 # Change Log
 
+## 3.36.0
+
+### Minor Changes
+
+- 859e5c4: The Table extension can now give a table a width in percent of its container, stored in the new `relativeWidth` attribute and set with `insertTable({ width: 100 })`, so the table follows the width of the page or editor. Resizing a column keeps the table's width, and resizing the last column changes it up to the container's edge. HTML tables with a percent width, such as tables pasted from other apps, now keep that width as a relative table.
+- 859e5c4: The Table extension can now set several attributes on the selected cells at once and empty the selected cells. Setting one cell attribute no longer skips a whole cell selection because one of its cells already has the value, and it returns `false` for an attribute the cells do not define or an equal `colwidth` array.
+- 859e5c4: The Table extension has a new `defaultCellMinWidth` option for the minimum width of columns without a stored width, such as the columns of a new table. Set it wider than `cellMinWidth` to give new tables more room while columns can still be resized narrower.
+- 859e5c4: The Table extension can now duplicate a row or column.
+- 859e5c4: The Table extension can now move a row or column to another place in the table, and select a whole row or column.
+- 859e5c4: The Table extension can now give rows a minimum or an exact height, as in Word, and keeps row heights in loaded HTML and in tables pasted as a new table. Rows in HTML loaded before this release keep their height as a minimum height, so some tables can look taller.
+- 859e5c4: The Table extension can now resize rows by dragging the bottom edge of their cells. A table can also let rows be dragged smaller than their content, which then gets cut off, and turning that off makes every exact row height in the table a minimum height again.
+- 859e5c4: The Table extension now selects the content of the cell first when you select all inside a table, then the whole table, then the document.
+- 859e5c4: The Table extension can now sort the rows of a table by the text in one column. Sorting is not available in collaborative editors.
+- 859e5c4: The Table extension now updates a table's attributes in place instead of recreating its `TableView`, so elements a subclass adds next to the table, such as controls, stay. A `TableView` subclass that reads `node.attrs` in its constructor should now handle attribute changes in `update` or the protected `applyAttributes`. A style on the table node is now merged with the style from `HTMLAttributes` instead of replacing it.
+- 859e5c4: The Table extension can now give cells a background color, and keeps it in pasted and loaded HTML.
+- 859e5c4: The Table extension now marks cells whose content is cut off by the height of their row, so you can show that there is more.
+- 859e5c4: The Table extension can now mark the cell that holds the cursor, so you can style it.
+- 859e5c4: The Table extension can now set borders for each side of a table, for the lines between its cells and for single cells.
+- 859e5c4: The Table extension can now set the cell padding of a table or of single cells, for each side.
+- 859e5c4: The Table extension has new commands for the width of a table: `fitTableToContainer()` makes it as wide as its container, `distributeColumns()` gives every column the same width, and `fitTableToContents()` makes each column as wide as its content. An extension that draws a table across several elements, such as one per page, can replace the measurement through `editor.storage.table.measureTableColumns`.
+- 859e5c4: The Table extension can now align the content of a cell to the top, the middle or the bottom, and keeps that alignment in pasted HTML, also from Word.
+
+### Patch Changes
+
+- 859e5c4: The Table extension no longer breaks a table when a command that adds columns, merges or splits cells, or repairs tables runs in a chain after another command.
+- 2f842ca: `fitTableToContents()` in the Table extension returns `false` instead of throwing an error when the editor is not mounted.
+
 ## 3.35.2
 
 No changes in this release.
